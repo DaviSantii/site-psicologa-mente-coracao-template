@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { proximaParada, paradaMaisProxima, estaEmParada, PARADAS } from "../../src/passos";
+import { proximaParada, paradaMaisProxima, estaEmParada, ehNovoGesto, arrasteConclui, PARADAS } from "../../src/passos";
 import { beatState } from "../../src/beats";
 
 describe("paradas do topo", () => {
@@ -34,5 +34,24 @@ describe("paradas do topo", () => {
       expect(beatState(p, ...beats[i]).opacity).toBe(1);
       beats.forEach((b, j) => j !== i && expect(beatState(p, ...b).opacity).toBe(0));
     });
+  });
+});
+
+describe("gestos", () => {
+  it("a inércia do trackpad não conta como gesto novo", () => {
+    expect(ehNovoGesto(16, 30, 34)).toBe(false);
+    expect(ehNovoGesto(16, 34, 34)).toBe(false);
+  });
+
+  it("pulsos da roda, pausas e força crescente contam", () => {
+    expect(ehNovoGesto(70, 100, 100)).toBe(true);
+    expect(ehNovoGesto(200, 5, 40)).toBe(true);
+    expect(ehNovoGesto(16, 50, 30)).toBe(true);
+  });
+
+  it("o deslize do dedo conclui por distância ou por velocidade", () => {
+    expect(arrasteConclui(200, 660, 600)).toBe(true);
+    expect(arrasteConclui(40, 660, 60)).toBe(true);
+    expect(arrasteConclui(40, 660, 600)).toBe(false);
   });
 });

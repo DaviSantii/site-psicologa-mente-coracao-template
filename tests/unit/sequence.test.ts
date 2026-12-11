@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { frameIndexFromProgress, coverRect, loadOrder, nearestLoaded } from "../../src/sequence";
+import { frameIndexFromProgress, coverRect, loadOrder, indiceMaisProximo, paraDescartar } from "../../src/sequence";
 import { beatState } from "../../src/beats";
 
 describe("sequência", () => {
@@ -32,11 +32,16 @@ describe("sequência", () => {
     expect(o.length).toBe(160);
   });
 
-  it("usa o vizinho carregado mais próximo", () => {
-    const f = [undefined, "a", undefined, undefined, "b"];
-    expect(nearestLoaded(3, f)).toBe("b");
-    expect(nearestLoaded(0, f)).toBe("a");
-    expect(nearestLoaded(2, [undefined, undefined])).toBeUndefined();
+  it("acha o quadro pronto mais próximo", () => {
+    const tem = (i: number) => i === 1 || i === 4;
+    expect(indiceMaisProximo(3, 5, tem)).toBe(4);
+    expect(indiceMaisProximo(0, 5, tem)).toBe(1);
+    expect(indiceMaisProximo(2, 5, () => false)).toBe(-1);
+  });
+
+  it("tira da memória os quadros mais distantes do atual", () => {
+    expect(paraDescartar([1, 2, 3], 2, 4)).toEqual([]);
+    expect(paraDescartar([0, 10, 11, 12, 50], 11, 3).sort((a, b) => a - b)).toEqual([0, 50]);
   });
 });
 

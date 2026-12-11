@@ -8,7 +8,7 @@ export default defineConfig({
   webServer: {
     command: "npm run build && npm run preview",
     port: PORTA,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
   use: { baseURL: `http://localhost:${PORTA}` },

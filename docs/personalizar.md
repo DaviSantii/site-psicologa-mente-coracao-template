@@ -17,6 +17,8 @@ npm ci
 | `index.html`, `canonical` | `https://exemplo.com.br/` | domínio definitivo |
 | Cabeçalho, topo e rodapé | "Helena Duarte", CRP 00/00000 | nome e CRP reais |
 | Sobre | `public/img/profissional.webp` e `profissional-consultorio.webp` (painéis marcando o lugar), formação e publicações de exemplo | fotos da profissional (com autorização) e a trajetória real |
+| Abertura | nome, frase, quatro provas e `public/img/profissional-abertura.webp` (ilustração) | nome, provas com fonte e a foto recortada com fundo transparente, na mesma proporção (905x825) |
+| `index.html`, `og:url` e `og:image` | `https://exemplo.com.br/` | endereço completo onde o site está no ar |
 | Opiniões | número 40 e qualidades citadas, ilustrativos | número e qualidades reais do perfil dela; nunca copiar depoimentos (Código de Ética do psicólogo) |
 | Atendimento | "Rua de Exemplo, 100" e "Avenida de Exemplo, 200", CEP 00000-000, mapa genérico | endereços reais e link exato do Google Maps |
 | Links `data-cta` e telefone | `5500000000000`, (00) 00000-0000 e "Olá, Helena!" | número com DDI e DDD e o nome como ela quer ser chamada |

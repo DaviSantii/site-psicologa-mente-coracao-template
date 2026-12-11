@@ -27,7 +27,7 @@ Fraunces 300/400 (com itálico) para títulos; as frases do topo usam peso 400 e
 
 | Progresso | Momento do vídeo | Frase | Lado |
 |---|---|---|---|
-| 0 a 0,18 | cérebro inteiro | Entender como a mente funciona. (h1) | esquerda |
+| 0 a 0,18 | cérebro inteiro | Entender como a mente funciona. (h2) | esquerda |
 | 0,24 a 0,40 | fio descendo | Cada fio conta uma parte da história: atenção, memória, linguagem. | esquerda |
 | 0,46 a 0,64 | coração formado | E nenhuma mente funciona separada do que se sente. | direita |
 | 0,70 a 0,84 | coração se desfazendo | Por isso a avaliação olha para os dois, com tempo e cuidado. | direita |
@@ -37,17 +37,18 @@ O coração aparece no centro do quadro e ocupa a esquerda no desktop, por isso 
 
 ## Ordem das seções
 
-1. Topo com a sequência (600vh no desktop com paradas por frase; no celular, uma tela com botão Próximo) e barra de progresso.
-2. Quem conduz a avaliação: foto principal em arco (fixa ao lado do texto no desktop), foto menor no consultório sobreposta no canto, texto e linha do tempo da formação com o fio crescendo pela rolagem.
-3. Apresentação: título que acende palavra por palavra, texto e imagem em arco.
-4. Quando procurar (seção escura): seis sinais numerados.
-5. Para quem: galeria horizontal fixada no desktop; carrossel com scroll-snap no celular.
-6. Como funciona: quatro etapas que se alternam sozinhas a cada 6 s, com barra de tempo e imagem trocando; pausa com o mouse em cima e quando a seção sai da tela; dá para clicar.
-7. Faixa com o coração de lã e a frase "Mente e emoção no mesmo fio."
-8. Atendimento: dois consultórios e cartão do Doctoralia.
-9. Dúvidas frequentes (details/summary, sem JavaScript).
-10. Chamada final escura com o último quadro do vídeo.
-11. Rodapé.
+1. Abertura: nome grande, foto recortada sobre um painel em arco, uma frase de autoridade, quatro provas e o botão de agendar.
+2. Topo com a sequência (500vh no desktop com paradas por frase; no celular, uma tela com botão Próximo) e barra de progresso. No celular o vídeo fica embaixo e a frase em cima.
+3. Quem conduz a avaliação: foto principal em arco (fixa ao lado do texto no desktop), foto menor no consultório sobreposta no canto, texto e linha do tempo da formação com o fio crescendo pela rolagem.
+4. Apresentação: título que acende palavra por palavra, texto e imagem em arco.
+5. Quando procurar (seção escura): seis sinais numerados.
+6. Para quem: galeria horizontal fixada no desktop; carrossel com scroll-snap no celular.
+7. Como funciona: quatro etapas que se alternam sozinhas a cada 6 s, com barra de tempo e imagem trocando; pausa com o mouse em cima e quando a seção sai da tela; dá para clicar.
+8. Faixa com o coração de lã e a frase "Mente e emoção no mesmo fio."
+9. Atendimento: dois consultórios e cartão do Doctoralia.
+10. Dúvidas frequentes (details/summary, sem JavaScript).
+11. Chamada final escura com o último quadro do vídeo.
+12. Rodapé.
 
 ## Tom de voz e regras
 
