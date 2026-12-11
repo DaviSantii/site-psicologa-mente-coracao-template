@@ -15,8 +15,8 @@ SO="${SO:-tudo}"
 FOCO_FIM="${FOCO_FIM:-$FOCO}"; PAN_INI="${PAN_INI:-1}"; PAN_FIM="${PAN_FIM:-2}"
 PASSO="clip((n-$PAN_INI)/($PAN_FIM-$PAN_INI),0,1)"
 FOCO_X="($FOCO+($FOCO_FIM-$FOCO)*$PASSO*$PASSO*(3-2*$PASSO))"
-rm -rf "$OUT/mobile"; [ "$SO" = celular ] || rm -rf "$OUT/desktop"
-mkdir -p "$OUT/desktop" "$OUT/mobile" public/img
+rm -rf "$OUT/celular"; [ "$SO" = celular ] || rm -rf "$OUT/desktop"
+mkdir -p "$OUT/desktop" "$OUT/celular" public/img
 
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
 if [ -n "$FIM" ]; then DUR=$(awk "BEGIN{print $FIM-$INI}"); fi
@@ -31,9 +31,9 @@ fi
 
 ffmpeg -v error "${CORTE[@]}" -i "$IN" -an \
   -vf "$LIMPA,fps=$FPS,crop='min(iw,ih*4/5)':ih:'(iw-ow)*$FOCO_X':0,scale='min(iw,900)':-2:flags=lanczos" -frames:v "$N" \
-  -c:v libwebp -quality 74 -compression_level 6 "$OUT/mobile/%04d.webp"
+  -c:v libwebp -quality 74 -compression_level 6 "$OUT/celular/%04d.webp"
 
-cp "$OUT/mobile/0001.webp" public/img/poster-mobile.webp
+cp "$OUT/celular/0001.webp" public/img/poster-celular.webp
 if [ "$SO" != celular ]; then
   cp "$OUT/desktop/0001.webp" public/img/poster.webp
   LAST=$(printf "%04d" "$N")
@@ -42,4 +42,4 @@ if [ "$SO" != celular ]; then
 fi
 
 ls "$OUT/desktop" | wc -l
-du -sh "$OUT/desktop" "$OUT/mobile"
+du -sh "$OUT/desktop" "$OUT/celular"

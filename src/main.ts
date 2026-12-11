@@ -36,7 +36,7 @@ if (reduce) {
     focusX: mobile ? 0.5 : 0.62,
     manual: mobile,
     maxDecodificados: mobile ? 16 : 24,
-    src: (i) => `/frames/${mobile ? "mobile" : "desktop"}/${String(i + 1).padStart(4, "0")}.webp`,
+    src: (i) => `/frames/${mobile ? "celular" : "desktop"}/${String(i + 1).padStart(4, "0")}.webp`,
     onFirstFrame: () => hero.classList.add("is-ready"),
     onProgress: (p) => {
       applyBeats(p, beats);
