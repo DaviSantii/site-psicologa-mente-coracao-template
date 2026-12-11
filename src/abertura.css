@@ -162,7 +162,9 @@
 @media (max-width: 768px) {
   .abertura {
     --tela: var(--altura-tela, 100svh);
-    --foto-h: calc(var(--tela) * 0.55);
+    --foto-h: calc(var(--tela) * 0.56);
+    /* a foto começa logo abaixo do nome */
+    --foto-topo: calc(6.6rem + var(--ab-nome) * 1.65);
     --ab-nome: min(18.5vw, calc(var(--tela) * 0.135));
     height: var(--tela);
     min-height: 0;
@@ -174,8 +176,8 @@
     margin-bottom: 0.35rem;
   }
   .abertura__painel {
-    inset: calc(var(--tela) * 0.3) 0 0 auto;
-    width: 82vw;
+    inset: calc(var(--foto-topo) - 1.5rem) 0 0 auto;
+    width: 88vw;
   }
   .abertura__painel::after {
     display: none;
@@ -184,20 +186,19 @@
     right: auto;
     left: calc(62vw - var(--foto-w) * 0.5);
     bottom: auto;
-    top: calc(var(--tela) * 0.345);
-  }
-  /* a cor do fundo sobe por cima da foto para o texto ficar legível */
-  .abertura::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: auto 0 0 0;
-    height: 49%;
-    background: linear-gradient(to top, var(--bg) 84%, transparent);
-    pointer-events: none;
+    top: var(--foto-topo);
   }
   .abertura__base {
     max-width: none;
+  }
+  /* a cor do fundo acompanha a altura do texto e se desfaz logo acima dele, para não esconder a foto */
+  .abertura__base::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3.25rem -1.25rem -1.25rem;
+    background: linear-gradient(to bottom, transparent, var(--bg) 3rem);
+    pointer-events: none;
   }
   .abertura__chamada {
     margin: 0;
@@ -253,18 +254,19 @@
   }
 }
 
+/* em tela baixa a figura diminui para o rosto caber acima do texto */
+@media (max-width: 768px) and (max-height: 700px) {
+  .abertura {
+    --foto-h: calc(var(--tela) * 0.43);
+  }
+}
+
 @media (max-width: 768px) and (max-height: 620px) {
   .abertura {
     --ab-nome: min(21vw, calc(var(--tela) * 0.115));
   }
-  .abertura__foto {
-    top: calc(var(--tela) * 0.37);
-  }
   .abertura__provas span {
     display: none;
-  }
-  .abertura::after {
-    height: 46%;
   }
 }
 
